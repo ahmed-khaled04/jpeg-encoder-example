@@ -61,7 +61,7 @@ class FrameContractTest(unittest.TestCase):
         self.assertEqual(a, b)
 
     def test_works_with_parser_that_lacks_our_options(self):
-        # Member 2 may write their own argparse with only --res; defaults must kick in.
+        # carla_agent.py may have its own argparse with only --res; defaults must kick in.
         args = argparse.Namespace(res="480x240", width=480, height=240)
         self.assertEqual(len(carlaAgent.PaveCarla(args).game_step(args, 0)), 460800)
         self.assertEqual(len(carlaAgent.PaveCarla(None).game_step(None, 0)), 460800)

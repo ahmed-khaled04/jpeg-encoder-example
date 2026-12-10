@@ -59,7 +59,7 @@ def _log(msg):
 
 
 # ---------------------------------------------------------------------------
-# Argument parsing helpers (for Member 2's "Main method" custom code region)
+# Argument parsing helpers (for the "Main method" custom code region in carla_agent.py)
 # ---------------------------------------------------------------------------
 def add_arguments(parser):
     """Add every option this module understands to an argparse parser.
@@ -100,7 +100,7 @@ def apply_res(args):
 
 
 def _opt(args, name, default):
-    """Read an option even if Member 2's parser didn't define it."""
+    """Read an option even if the parser in carla_agent.py didn't define it."""
     value = getattr(args, name, None) if args is not None else None
     return default if value in (None, "") else value
 
