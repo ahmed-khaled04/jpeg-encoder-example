@@ -35,6 +35,7 @@ class MySignals:
 
 
 # Start of user custom code region. Please apply edits only within these regions:  Global Variables & Definitions
+import pave_automatic_control as carlaAgent
 
 # End of user custom code region. Please don't edit beyond this point.
 class Carla_agent:
@@ -64,6 +65,8 @@ class Carla_agent:
 		self.mySignals = MySignals()
 
 		# Start of user custom code region. Please apply edits only within these regions:  Constructor
+		self.args = args
+		self.paveCarla = carlaAgent.PaveCarla(args)
 
 		# End of user custom code region. Please don't edit beyond this point.
 
@@ -89,6 +92,7 @@ class Carla_agent:
 			while(vsiCommonPythonApi.getSimulationTimeInNs() < self.totalSimulationTime):
 
 				# Start of user custom code region. Please apply edits only within these regions:  Inside the while loop
+				self.mySignals.videoFrame = self.paveCarla.game_step(self.args, vsiCommonPythonApi.getSimulationTimeInNs(), 0, 1, 2)
 
 				# End of user custom code region. Please don't edit beyond this point.
 
@@ -330,10 +334,12 @@ def main():
 	inputArgs.add_argument('--server-url', metavar='CO', default='localhost', help='server URL of the VSI TLM Fabric Server')
 
 	# Start of user custom code region. Please apply edits only within these regions:  Main method
+	carlaAgent.add_arguments(inputArgs)
 
 	# End of user custom code region. Please don't edit beyond this point.
 
 	args, _ = inputArgs.parse_known_args()
+	args.width, args.height = [int(x) for x in args.res.split('x')]
                       
 	carla_agent = Carla_agent(args)
 	carla_agent.run()
