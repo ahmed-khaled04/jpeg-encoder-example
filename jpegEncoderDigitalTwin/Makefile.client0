@@ -1,0 +1,49 @@
+
+DOCKER_CONTAINER = carla_agent
+COMPOSE_FILE = /home/ubuntu/member2/jpegEncoderDigitalTwin/docker-compose-carla_agent.yaml
+INTERNAL_WORKDIR = /root/carla_agent/
+CLIENT_DIR = /home/ubuntu/member2/jpegEncoderDigitalTwin/src/carla_agent
+SHELL_CMD = bash -c
+
+COMPOSE_CMD = docker compose -f $(COMPOSE_FILE)
+
+.PHONY: start_container copy_in all clean compile build sim sim_debug record replay stop_container
+
+start_container:
+	@if [ "$$(docker inspect -f '{{.State.Running}}' $(DOCKER_CONTAINER) 2>/dev/null)" != "true" ]; then \
+		echo "Container $(DOCKER_CONTAINER) is not running. Starting..."; \
+		$(COMPOSE_CMD) up -d; \
+	fi
+
+copy_in: start_container
+	docker cp $(CLIENT_DIR)/. $(DOCKER_CONTAINER):$(INTERNAL_WORKDIR)
+
+all: copy_in
+	docker exec $(DOCKER_CONTAINER) $(SHELL_CMD) "make -C $(INTERNAL_WORKDIR) all"
+
+clean: copy_in
+	docker exec $(DOCKER_CONTAINER) $(SHELL_CMD) "make -C $(INTERNAL_WORKDIR) clean"
+
+compile: copy_in
+	docker exec $(DOCKER_CONTAINER) $(SHELL_CMD) "make -C $(INTERNAL_WORKDIR) compile"
+
+build: copy_in
+	docker exec $(DOCKER_CONTAINER) $(SHELL_CMD) "make -C $(INTERNAL_WORKDIR) build"
+
+sim: copy_in
+	docker exec $(DOCKER_CONTAINER) $(SHELL_CMD) "make -C $(INTERNAL_WORKDIR) sim"
+
+sim_debug: copy_in
+	docker exec $(DOCKER_CONTAINER) $(SHELL_CMD) "make -C $(INTERNAL_WORKDIR) sim_debug"
+
+record: copy_in
+	docker exec $(DOCKER_CONTAINER) $(SHELL_CMD) "make -C $(INTERNAL_WORKDIR) record"
+
+replay: copy_in
+	docker exec $(DOCKER_CONTAINER) $(SHELL_CMD) "make -C $(INTERNAL_WORKDIR) replay"
+
+stop_container:
+	@if [ "$$(docker inspect -f '{{.State.Running}}' $(DOCKER_CONTAINER) 2>/dev/null)" = "true" ]; then \
+		echo "Container $(DOCKER_CONTAINER) is running. Stopping..."; \
+		$(COMPOSE_CMD) down; \
+	fi

@@ -1,0 +1,15 @@
+{
+	"vsiSystemBusEnabled": false,
+	"numberOfVps": 0,
+	"vsiClientsNumber": 3,
+	"vsiProcesses": {	
+		"0": {"executableName": "python3", "componentId": "0", "isRemote": 0, "componentName": "carla_agent", "isRecordable": true, "isRunnable": true, "componentType" : "python", "isDockerComponent": 1, "dockerContainerName": "carla_agent"},
+		"1": {"executableName": "./vsi.build/_objs/VsiClient1", "componentId": "1", "isRemote": 1, "componentName": "jpegEncoder", "isRecordable": false, "isRunnable": false, "componentType" : "c++", "isDockerComponent": 0, "dockerContainerName": ""},
+		"2": {"executableName": "./vsi.build/_objs/VsiClient2", "componentId": "2", "isRemote": 0, "componentName": "dashboard", "isRecordable": true, "isRunnable": true, "componentType" : "c++", "isDockerComponent": 1, "dockerContainerName": "dashboard"}
+	},
+
+	"rtlExists":false,
+	"rtlPlatform":"osci",
+	"totalSimulationTimeInNs": 12000000000,
+	"transportLayer": "tlm"
+}

@@ -1,0 +1,17 @@
+-N
+0 carla_agent python
+videoFrame uint8_t[460800] o 
+-N
+1 jpegEncoder c++
+videoFrame uint8_t[460800] i 
+encodedVideoFrameSize int o 
+encodedVideoFrame uint8_t[460800] o 
+-N
+2 dashboard c++
+encodedVideoFrameSize int i 
+encodedVideoFrame uint8_t[460800] i 
+-GENERIC-C
+0 videoFrame 1 videoFrame
+1 encodedVideoFrameSize 2 encodedVideoFrameSize
+1 encodedVideoFrame 2 encodedVideoFrame
+-END
