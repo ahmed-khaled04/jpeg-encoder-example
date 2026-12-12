@@ -1,0 +1,41 @@
+# Start of user custom code region. Please apply edits only within these regions:  Docker Compose global
+
+# End of user custom code region. Please don't edit beyond this point.
+
+services:
+  carla_agent:
+    image: ubuntu-bionic-ros-carla-vscode
+    container_name: carla_agent
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - INNEXIS_VSI_LIBS=${INNEXIS_VSI_LIBS}
+      - INNEXIS_VSI_HOME=${INNEXIS_VSI_HOME}
+      - XL_VIP_HOME=${XL_VIP_HOME}
+      - XL_BUILD_PLATFORM=${XL_BUILD_PLATFORM}
+      - UVMC_HOME=${UVMC_HOME}
+      - UVMC_BUILD_PLATFORM=${UVMC_BUILD_PLATFORM}
+      - LD_LIBRARY_PATH=${UVMC_HOME}/lib/rawc_tlm/client/${UVMC_BUILD_PLATFORM}:${XL_VIP_HOME}/lib/lib_rawc_tlm/${XL_BUILD_PLATFORM}:${INNEXIS_VSI_LIBS}/${XL_BUILD_PLATFORM}/remote
+      - SOCKET_DOMAIN=AF_UNIX
+      - XL_TLM_SERVER_IP=localhost
+      - XL_TLM_AF_UNIX_PATH=/tmp/socketPath
+      - XL_TLM_IPC_RECORD_DIR=/tmp/recordings
+      - SDL_VIDEODRIVER=x11
+      - ENABLE_XTERM=0
+      # Start of user custom code region. Please apply edits only within these regions:  Docker Compose environment
+
+      # End of user custom code region. Please don't edit beyond this point.
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ${XL_VIP_HOME}/lib:${XL_VIP_HOME}/lib
+      - ${UVMC_HOME}:${UVMC_HOME}
+      - ${INNEXIS_VSI_HOME}:${INNEXIS_VSI_HOME}
+      - /home/ubuntu/member2/jpegEncoderDigitalTwin/vsi.sim:/tmp/socketPath
+      - /home/ubuntu/member2/jpegEncoderDigitalTwin/vsi.sim/_rec:/tmp/recordings
+      # Start of user custom code region. Please apply edits only within these regions:  Docker Compose volumes
+
+      # End of user custom code region. Please don't edit beyond this point.
+
+    working_dir: /root/carla_agent/
